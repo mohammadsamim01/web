@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>settimeout.html</title>
+</head>
+
+<body>
+
+<style>
+    .pic
+    {
+        width:20%;
+        padding:20px;
+        box-shadow:10px 10px 10px gray;
+    }
+</style>
+
+<script>
+
+// Concept of Array:- its a Object (class)
+// Creating the Instance of Array
+
+var mycolor = new Array(5)
+
+mycolor[0]="red"
+mycolor[3]="green"
+mycolor[1]="blue"
+mycolor[2]="orange"
+mycolor[5]="yellow"
+
+//alert(mycolor)
+
+var pic = ["p1.jpg","p2.jpg","p3.jpg","p4.jpg"]
+
+//alert(mycolor.length)
+
+for(var i = 0;i<pic.length;i++)
+{
+    //document.write("<h1>"+pic[i]+"</h1>")
+    document.write("<img class='pic' src='image/p"+i+".jpg'>")
+}
+
+for(var i = 0;i<mycolor.length;i++)
+{
+    document.write("<h1>"+mycolor[i]+"</h1>")
+}
+
+</script>
+
+</body>
+</html>
