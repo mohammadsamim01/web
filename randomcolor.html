@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="box" style="box-shadow:10px 10px 10px gray;
+    display:inline;
+    background:black;
+    color:white;
+    font-size:50px;
+    padding:20px;
+    font-family:Arial Black;">
+        TATA
+    </div>
+
+    <script>
+
+        var b = document.getElementById("box")
+        b.innerHTML = "WELCOME"
+
+        document.title = "Ready"
+
+        var r, g, b, c;
+
+        function changecolor()
+        {
+            document.title = Math.round(Math.random()*255)
+
+            r = Math.round(Math.random()*255)
+            g = Math.round(Math.random()*255)
+            b = Math.round(Math.random()*255)
+
+            c = "rgb("+r+","+g+","+b+")"
+
+            document.title = c
+
+            box.style.color = c
+
+        }
+
+        setInterval("changecolor()",400)
+
+    </script>
+
+</body>
+</html>
