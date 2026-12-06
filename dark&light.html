@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark & Light Mode</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      transition: 0.6s;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-family: Arial Black;
+      font-size: 32px;
+      padding: 22px;
+      margin: 0;
+      background: linear-gradient(90deg, #0f172a, #1e40af);
+      box-shadow: 0px 5px 15px #0003;
+    }
+
+    #mytext {
+      text-align: center;
+      font-size: 50px;
+      font-family: Arial Black;
+      margin-top: 120px;
+      color: #1e293b;
+      transition: 0.5s;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      margin-top: 80px;
+    }
+
+    #box {
+      width: 180px;
+      padding: 12px;
+      border-radius: 50px;
+      background: white;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0px 8px 25px #0002;
+    }
+
+    #ch {
+      display: inline-block;
+      font-size: 40px;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+
+    #ch:hover {
+      transform: scale(1.2);
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #020617, #172554);
+    }
+
+    body.dark h1 {
+      background: linear-gradient(90deg, #020617, #312e81);
+    }
+
+    body.dark #mytext {
+      color: white;
+    }
+
+    body.dark #box {
+      background: #1e293b;
+      border-color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>light & dark mode</h1>
+
+  <div id="mytext">
+    Good Morning!
+  </div>
+
+  <div class="container">
+    <div id="box">
+      <span id="ch">☀️</span>
+    </div>
+  </div>
+
+  <script>
+
+    var c = document.getElementById("ch")
+    var box = document.getElementById("box")
+    var dc = "no"
+
+    c.onclick = function () {
+      if (dc == "no") {
+        this.style.marginLeft = "90px";
+        this.innerHTML = "🌙"
+        dc = "yes"
+        document.body.classList.add("dark")
+        document.getElementById("mytext").innerHTML = "Good Night!"
+        document.title = "Dark Mode"
+      }
+      else {
+        dc = "no"
+        this.style.marginLeft = "0px";
+        this.innerHTML = "☀️"
+        document.body.classList.remove("dark")
+        document.getElementById("mytext").innerHTML = "Good Morning!"
+        document.title = "Light Mode"
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>
