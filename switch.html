@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+
+    body
+    {
+        margin: 0;
+        background: #151515;
+    }
+
+    .pic
+    {
+        position: absolute;
+        width: 80%;
+        height: 500px;
+        left: 10%;
+        top: 50%;
+        margin-top: -250px;
+        border-radius: 15px;
+        border: 3px solid white;
+        box-shadow: 0px 15px 40px rgba(0,0,0,0.6);
+        object-fit: cover;
+        transition: all 1.50s ease-in-out;
+        animation: appear 1.5s ease;
+    }
+
+    .pic:hover
+    {
+        box-shadow: 0px 20px 50px rgba(255,255,255,0.2);
+    }
+
+
+</style>
+
+<body>
+
+    <header>
+        <img id="p1" class="pic" src="image/p1.jpg">
+        <img id="p2" class="pic" src="image/p2.jpg">
+        <img id="p3" class="pic" src="image/p3.jpg">
+        <img id="p4" class="pic" src="image/p4.jpg">
+        <img id="p5" class="pic" src="image/p5.jpg">
+    </header>
+
+    <script>
+
+        var p1 = document.getElementById("p5")
+        var p2 = document.getElementById("p4")
+        var p3 = document.getElementById("p3")
+        var p4 = document.getElementById("p2")
+        var p5 = document.getElementById("p1")
+
+        var c = 0
+
+        function show()
+        {
+            if(c<=5)
+            {
+                c++
+            }
+            else
+            {
+                c=0
+                
+            }
+
+            switch(c)
+            {
+                case 1:
+                    p1.style.opacity="0"
+                    p1.style.transform="scale(0.5)"
+                    break;
+
+                case 2:
+                    p2.style.transform="scale(0) rotate(360deg)"
+                    p2.style.opacity = "0"
+                    break;
+
+                case 3:
+                    p3.style.opacity = "0"
+                    p3.style.left = "1600px"
+                    break;
+
+                case 4:
+                    p4.style.opacity = "0"
+                    p4.style.transform="scale(0) rotate(-360deg)"
+                    break;
+
+                case 5:
+                    p5.style.opacity = "0"
+                    p5.style.transform="rotateY(180deg)"
+                    break;
+
+                case 6:
+                    break;
+            }
+
+            document.title = c
+
+            setTimeout("show()",2500)
+        }
+
+        show()
+
+    </script>
+
+</body>
+</html>
